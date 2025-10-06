@@ -1,0 +1,32 @@
+choco install kubernetes-cli
+kubectl version --client
+
+choco install minikube
+minikube version
+
+
+# Start Minikube
+minikube start
+
+# Build Docker images inside Minikube
+eval $(minikube docker-env)
+docker build -t weather-service:latest ./weather-service
+docker build -t dashboard-service:latest ./dashboard-service
+
+# Apply Kubernetes files
+kubectl apply -f k8s/
+
+# Enable Ingress
+minikube addons enable ingress
+
+# Access Dashboard
+minikube tunnel
+
+
+
+
+& minikube -p minikube docker-env | Invoke-Expression
+docker build -t weather-service:latest ./weather-service
+kubectl get pods
+kubectl port-forward svc/weather-service 5001:5001
+docker build -t dashboard-service:latest ./dashboard-service
